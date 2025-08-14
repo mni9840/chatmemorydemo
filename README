@@ -1,0 +1,30 @@
+Allows interecting with OpenAI Model (gpt-4o) for inferencing/prompting with chat memory using Spring Boot 3.X and Langchain4j framework
+
+Pre-Req: 
+Java 17 
+
+Steps:
+1. Downlaod project from repo.
+2. Add OpenAI API key in application.properties (langchain4j.open-ai.chat-model.api-key). Better to use environment variable and read the value from there.
+Note: You can get api key from OpenAI web site. 
+3. Run Spring Boot application ChatmemorydemoApplication.java from IDE or terminal.
+4. Access endpoint from postman or browser: http://localhost:8080/chat and perform the following conversation:
+
+User: http://localhost:8080/chat?userMessage=Hello! I am John and I am an architect
+
+Agent: Hi John! It's great to meet you. Being an architect sounds exciting and creative. Are you working on any interesting projects at the moment?
+
+User: http://localhost:8080/chat?userMessage=Who are u
+
+Agent: I'm an AI language model developed by OpenAI. I'm here to offer information, answer questions, and help with a wide range of topics. If there's anything you need, feel free to ask!
+
+User: http://localhost:8080/chat?userMessage=Who am I
+
+Agent: You mentioned that your name is John and you're an architect. If there's anything specific you'd like to discuss or if you have questions about architecture or any other topic, feel free to let me know!
+
+Model can recall and answer correctly due to configured chat memory in ChatAssistantConfiguration.java 
+Now, remove @Configuration from ChatAssistantConfiguration and retry the same conversation and see the results. Model can't tell who you are! 
+
+Note: In your test, you might get different response as LLM models are non-deterministic. 
+
+
